@@ -1,0 +1,247 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #222;
+    font-family: sans-serif;
+}
+
+#scoreboard {
+    margin-bottom: 20px;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px #000;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+#match-clock {
+    font-size: 32px;
+    background: #000;
+    padding: 5px 15px;
+    border-radius: 5px;
+    border: 2px solid #555;
+    color: #ffaa00;
+    font-family: monospace;
+}
+
+#score-red {
+    color: #ff4444;
+}
+
+#score-blue {
+    color: #4444ff;
+}
+
+#pitch {
+    background-color: #2e8b57;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 2px solid white;
+    cursor: default;
+}
+
+#manager-panel {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(30, 20, 20, 0.85);
+    /* Tono rojizo */
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ff4444;
+    font-size: 14px;
+    z-index: 5;
+    text-align: left;
+    width: 250px;
+}
+
+#manager-panel h3 {
+    margin: 0 0 15px 0;
+    color: #ff4444;
+}
+
+#manager-panel h4 {
+    margin: 15px 0 5px 0;
+    color: #fff;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+}
+
+.tactic-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.manager-btn {
+    background-color: #333;
+    color: white;
+    border: 1px solid #666;
+    padding: 8px 12px;
+    text-align: left;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.manager-btn:hover {
+    background-color: #555;
+}
+
+.manager-btn.active {
+    background-color: #ff4444;
+    color: white;
+    border-color: white;
+    font-weight: bold;
+}
+
+#bench-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bench-item {
+    background: #442222;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    border: 1px solid #aa3333;
+    display: flex;
+    justify-content: space-between;
+}
+
+.bench-item:hover {
+    background: #663333;
+}
+
+.bench-item.selected {
+    border-color: #00ff00;
+    box-shadow: 0 0 5px #00ff00;
+}
+
+#trainer-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    font-size: 14px;
+    z-index: 5;
+    text-align: right;
+}
+
+#trainer-panel h3 {
+    margin: 0 0 10px 0;
+    color: #ffaa00;
+}
+
+.trainer-btn {
+    background-color: #ffaa00;
+    color: black;
+    border: none;
+    padding: 8px 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.trainer-btn:hover {
+    background-color: #cc8800;
+}
+
+#stats-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    font-size: 18px;
+}
+
+#stats-panel h3 {
+    margin-top: 0;
+    color: #ffaa00;
+}
+
+#match-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 20px 50px;
+    border-radius: 10px;
+    border: 3px solid #ffcc00;
+    font-size: 64px;
+    font-weight: bold;
+    z-index: 20;
+    text-shadow: 0 0 10px #ffcc00;
+    pointer-events: none;
+    text-align: center;
+}
+
+#controls {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.team-controls {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.red-group button {
+    background-color: #ff4444;
+    color: white;
+}
+
+.red-group button:hover {
+    background-color: #cc0000;
+}
+
+.blue-group button {
+    background-color: #4444ff;
+    color: white;
+}
+
+.blue-group button:hover {
+    background-color: #0000cc;
+}

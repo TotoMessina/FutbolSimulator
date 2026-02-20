@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Fútbol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="scoreboard">
+        <span id="score-red" title="Rojo">0</span>
+        <span id="match-clock" title="Tiempo de Juego">00:00</span>
+        <span id="score-blue" title="Azul">0</span>
+    </div>
+
+    <!-- Panel de Mánager (Tácticas y Suplentes) -->
+    <div id="manager-panel">
+        <h3>Director Técnico (Rojo)</h3>
+
+        <div class="tactic-group">
+            <button id="btn-tactic-short" class="manager-btn" onclick="setTactic('short')">Pases Cortos</button>
+            <button id="btn-tactic-long" class="manager-btn" onclick="setTactic('long')">Balones Largos</button>
+            <button id="btn-tactic-press" class="manager-btn" onclick="setTactic('press')">Presión Asfixiante</button>
+        </div>
+
+        <h4>Banca de Suplentes</h4>
+        <div id="bench-list">
+            <!-- Rellenado por JS -->
+        </div>
+        <p style="font-size: 11px; margin-top: 5px; color:#aaa;">Clickea un suplente, luego a un titular para cambiar.
+        </p>
+        <p style="font-size: 11px; margin-top: 5px; color:#aaa;">Shift + Arrastrar Mouse = Dibujar Ruta Táctica.</p>
+    </div>
+
+    <!-- Panel de Entrenamiento Evolutivo -->
+    <div id="trainer-panel">
+        <h3>Entrenador Evolutivo</h3>
+        <p>Generación: <span id="trainer-gen">1</span> / 50</p>
+        <p>Partido: <span id="trainer-match">1</span> / 10</p>
+        <button id="btn-train" class="trainer-btn" onclick="toggleTraining()">Iniciar Entrenamiento (10x)</button>
+        <div id="trainer-stats" style="font-size: 12px; margin-top: 10px; color: #ccc;">
+            Rojo: Agr <span id="r-agr"></span> | Pas <span id="r-pas"></span> | Tir <span id="r-tir"></span><br>
+            Azul: Agr <span id="b-agr"></span> | Pas <span id="b-pas"></span> | Tir <span id="b-tir"></span>
+        </div>
+    </div>
+
+    <!-- Div de Estadísticas Flotante -->
+    <div id="stats-panel" style="display: none;">
+        <h3>Match Stats</h3>
+        <p>Score: <span id="stat-score"></span></p>
+        <p>Possession Red: <span id="stat-poss-red"></span>%</p>
+        <p>Possession Blue: <span id="stat-poss-blue"></span>%</p>
+        <button onclick="document.getElementById('stats-panel').style.display='none'; resetGame();">Continue</button>
+    </div>
+
+    <!-- Match Overlay (Half-Time / Full-Time) -->
+    <div id="match-message" style="display: none;"></div>
+
+    <canvas id="pitch" width="1200" height="800"></canvas>
+
+    <div id="controls">
+        <div class="team-controls red-group">
+            <button onclick="setFormation('red', 'offensive')">Ofensiva</button>
+            <button onclick="setFormation('red', 'defensive')">Defensiva</button>
+            <button onclick="setFormation('red', 'high_press')">Presión Alta</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 5px;">
+            <!-- Toggle Heatmap -->
+            <button id="btn-heatmap" onclick="toggleHeatmap()" style="background-color: #555; color: white;">Ver
+                Heatmap</button>
+            <!-- Toggle Rain -->
+            <button id="btn-rain" onclick="toggleRain()" style="background-color: #3377aa; color: white;">Ver
+                Lluvia</button>
+            <!-- Toggle Camera -->
+            <button id="btn-camera" onclick="toggleCamera()" style="background-color: #d19a22; color: white;">Cám.
+                Cinemática</button>
+        </div>
+
+        <div class="team-controls blue-group">
+            <button onclick="setFormation('blue', 'offensive')">Ofensiva</button>
+            <button onclick="setFormation('blue', 'defensive')">Defensiva</button>
+            <button onclick="setFormation('blue', 'high_press')">Presión Alta</button>
+        </div>
+    </div>
+
+    <!-- Replay & Ghost Controls -->
+    <div
+        style="text-align: center; margin-top: 10px; background: rgba(0,0,0,0.5); padding: 5px; border-radius: 5px; display: inline-flex; gap: 10px;">
+        <button id="btn-replay" onclick="toggleReplay()" style="background-color: #8822ff; color: white;">Ver Repetición
+            (300f)</button>
+        <button id="btn-replay-play" onclick="setReplaySpeed(1)" style="display: none;">Play/Pausa</button>
+        <button id="btn-replay-slow" onclick="setReplaySpeed(0.5)" style="display: none;">Slow-Mo (0.5x)</button>
+        <button id="btn-replay-rev" onclick="setReplaySpeed(-1)" style="display: none;">Reversa</button>
+
+        <div style="border-left: 1px solid white; margin: 0 5px;"></div>
+
+        <button id="btn-ghost-save" onclick="saveGhost()">Grabar Jugada (Ghost)</button>
+        <button id="btn-ghost-load" onclick="toggleGhostMode()" style="background-color: #228822; color: white;">Activar
+            Ghost Mode</button>
+    </div>
+
+    <!-- Stats Modal Panel -->
+    <script src="script.js"></script>
+</body>
+
+</html>
